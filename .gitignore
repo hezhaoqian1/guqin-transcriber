@@ -1,0 +1,27 @@
+.DS_Store
+Thumbs.db
+
+# Graduation/private deliverables
+*.docx
+*.zip
+*.pdf
+captcha*.jpg
+~$*.docx
+docx_render_check/
+interview_doc_render_check/
+
+# Runtime/build output
+node_modules/
+dist/
+target/
+logs/
+*.log
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+
+# Local environment files
+.env.local
+.env.*.local

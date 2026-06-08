@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.GuqinTechniqueMapper">
+
+    <resultMap type="com.ruoyi.system.domain.GuqinTechnique" id="GuqinTechniqueResult">
+        <id     property="techniqueId"  column="technique_id"  />
+        <result property="charName"     column="char_name"     />
+        <result property="handType"     column="hand_type"     />
+        <result property="pinyin"       column="pinyin"        />
+        <result property="finger"       column="finger"        />
+        <result property="direction"    column="direction"     />
+        <result property="position"     column="position"      />
+        <result property="description"  column="description"   />
+        <result property="english"      column="english"       />
+        <result property="status"       column="status"        />
+        <result property="createBy"     column="create_by"     />
+        <result property="createTime"   column="create_time"   />
+        <result property="updateBy"     column="update_by"     />
+        <result property="updateTime"   column="update_time"   />
+        <result property="remark"       column="remark"        />
+    </resultMap>
+
+    <sql id="selectTechniqueVo">
+        select technique_id, char_name, hand_type, pinyin, finger, direction, position,
+               description, english, status, create_by, create_time, update_by, update_time, remark
+        from guqin_technique
+    </sql>
+
+    <select id="selectTechniqueById" parameterType="Long" resultMap="GuqinTechniqueResult">
+        <include refid="selectTechniqueVo"/>
+        where technique_id = #{techniqueId}
+    </select>
+
+    <select id="selectTechniqueList" parameterType="com.ruoyi.system.domain.GuqinTechnique" resultMap="GuqinTechniqueResult">
+        <include refid="selectTechniqueVo"/>
+        <where>
+            <if test="charName != null and charName != ''">
+                AND char_name like concat('%', #{charName}, '%')
+            </if>
+            <if test="handType != null and handType != ''">
+                AND hand_type = #{handType}
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        order by hand_type, technique_id
+    </select>
+
+    <insert id="insertTechnique" parameterType="com.ruoyi.system.domain.GuqinTechnique" useGeneratedKeys="true" keyProperty="techniqueId">
+        insert into guqin_technique (
+            <if test="charName != null and charName != ''">char_name,</if>
+            <if test="handType != null and handType != ''">hand_type,</if>
+            <if test="pinyin != null and pinyin != ''">pinyin,</if>
+            <if test="finger != null and finger != ''">finger,</if>
+            <if test="direction != null and direction != ''">direction,</if>
+            <if test="position != null and position != ''">position,</if>
+            <if test="description != null and description != ''">description,</if>
+            <if test="english != null and english != ''">english,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        ) values (
+            <if test="charName != null and charName != ''">#{charName},</if>
+            <if test="handType != null and handType != ''">#{handType},</if>
+            <if test="pinyin != null and pinyin != ''">#{pinyin},</if>
+            <if test="finger != null and finger != ''">#{finger},</if>
+            <if test="direction != null and direction != ''">#{direction},</if>
+            <if test="position != null and position != ''">#{position},</if>
+            <if test="description != null and description != ''">#{description},</if>
+            <if test="english != null and english != ''">#{english},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateTechnique" parameterType="com.ruoyi.system.domain.GuqinTechnique">
+        update guqin_technique
+        <set>
+            <if test="charName != null and charName != ''">char_name = #{charName},</if>
+            <if test="handType != null and handType != ''">hand_type = #{handType},</if>
+            <if test="pinyin != null">pinyin = #{pinyin},</if>
+            <if test="finger != null">finger = #{finger},</if>
+            <if test="direction != null">direction = #{direction},</if>
+            <if test="position != null">position = #{position},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="english != null">english = #{english},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where technique_id = #{techniqueId}
+    </update>
+
+    <delete id="deleteTechniqueById" parameterType="Long">
+        delete from guqin_technique where technique_id = #{techniqueId}
+    </delete>
+
+    <delete id="deleteTechniqueByIds" parameterType="Long">
+        delete from guqin_technique where technique_id in
+        <foreach item="techniqueId" collection="array" open="(" separator="," close=")">
+            #{techniqueId}
+        </foreach>
+    </delete>
+
+</mapper>

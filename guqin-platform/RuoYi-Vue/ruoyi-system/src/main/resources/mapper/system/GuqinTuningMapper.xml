@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.GuqinTuningMapper">
+
+    <resultMap type="com.ruoyi.system.domain.GuqinTuning" id="GuqinTuningResult">
+        <id     property="tuningId"     column="tuning_id"     />
+        <result property="name"         column="name"          />
+        <result property="alias"        column="alias"         />
+        <result property="description"  column="description"   />
+        <result property="status"       column="status"        />
+        <result property="createBy"     column="create_by"     />
+        <result property="createTime"   column="create_time"   />
+        <result property="updateBy"     column="update_by"     />
+        <result property="updateTime"   column="update_time"   />
+        <result property="remark"       column="remark"        />
+    </resultMap>
+
+    <resultMap type="com.ruoyi.system.domain.GuqinTuningString" id="GuqinTuningStringResult">
+        <id     property="id"            column="id"            />
+        <result property="tuningId"      column="tuning_id"     />
+        <result property="stringNumber"  column="string_number" />
+        <result property="openPitch"     column="open_pitch"    />
+        <result property="solfege"       column="solfege"       />
+        <result property="noteName"      column="note_name"     />
+    </resultMap>
+
+    <sql id="selectTuningVo">
+        select tuning_id, name, alias, description, status,
+               create_by, create_time, update_by, update_time, remark
+        from guqin_tuning
+    </sql>
+
+    <select id="selectTuningById" parameterType="Long" resultMap="GuqinTuningResult">
+        <include refid="selectTuningVo"/>
+        where tuning_id = #{tuningId}
+    </select>
+
+    <select id="selectTuningList" parameterType="com.ruoyi.system.domain.GuqinTuning" resultMap="GuqinTuningResult">
+        <include refid="selectTuningVo"/>
+        <where>
+            <if test="name != null and name != ''">
+                AND name like concat('%', #{name}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        order by tuning_id
+    </select>
+
+    <insert id="insertTuning" parameterType="com.ruoyi.system.domain.GuqinTuning" useGeneratedKeys="true" keyProperty="tuningId">
+        insert into guqin_tuning (
+            <if test="name != null and name != ''">name,</if>
+            <if test="alias != null and alias != ''">alias,</if>
+            <if test="description != null and description != ''">description,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        ) values (
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="alias != null and alias != ''">#{alias},</if>
+            <if test="description != null and description != ''">#{description},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateTuning" parameterType="com.ruoyi.system.domain.GuqinTuning">
+        update guqin_tuning
+        <set>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="alias != null">alias = #{alias},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where tuning_id = #{tuningId}
+    </update>
+
+    <delete id="deleteTuningById" parameterType="Long">
+        delete from guqin_tuning where tuning_id = #{tuningId}
+    </delete>
+
+    <delete id="deleteTuningByIds" parameterType="Long">
+        delete from guqin_tuning where tuning_id in
+        <foreach item="tuningId" collection="array" open="(" separator="," close=")">
+            #{tuningId}
+        </foreach>
+    </delete>
+
+    <select id="selectStringsByTuningId" parameterType="Long" resultMap="GuqinTuningStringResult">
+        select id, tuning_id, string_number, open_pitch, solfege, note_name
+        from guqin_tuning_string where tuning_id = #{tuningId}
+        order by string_number
+    </select>
+
+    <insert id="insertTuningString" parameterType="com.ruoyi.system.domain.GuqinTuningString">
+        insert into guqin_tuning_string (tuning_id, string_number, open_pitch, solfege, note_name)
+        values (#{tuningId}, #{stringNumber}, #{openPitch}, #{solfege}, #{noteName})
+    </insert>
+
+    <delete id="deleteTuningStringByTuningId" parameterType="Long">
+        delete from guqin_tuning_string where tuning_id = #{tuningId}
+    </delete>
+
+    <delete id="deleteTuningStringByTuningIds" parameterType="Long">
+        delete from guqin_tuning_string where tuning_id in
+        <foreach item="tuningId" collection="array" open="(" separator="," close=")">
+            #{tuningId}
+        </foreach>
+    </delete>
+
+</mapper>

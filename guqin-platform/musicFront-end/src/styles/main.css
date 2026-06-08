@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* Custom theme for Guqin app */
+@theme {
+  --color-primary: #8B4513;
+  --color-primary-light: #A0522D;
+  --color-primary-dark: #654321;
+  --color-accent: #D4A574;
+  --color-accent-light: #E8C9A0;
+  --color-bg-warm: #FDF8F0;
+  --color-bg-paper: #F5EDE0;
+  --color-bg-sidebar: #2C1810;
+  --color-text-warm: #3E2723;
+  --color-text-muted: #8D6E63;
+  --color-gold: #C8A45C;
+  --color-gold-light: #E0C882;
+  --color-border-warm: #D7CCC8;
+  --font-family-kai: 'KaiTi', 'STKaiti', 'AR PL UKai CN', serif;
+  --font-family-song: 'SimSun', 'STSong', 'AR PL UMing CN', serif;
+}
+
+/* Global styles */
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background-color: var(--color-bg-warm);
+  color: var(--color-text-warm);
+}
+
+/* Jianzipu character styling */
+.jianzi-char {
+  font-family: var(--font-family-kai);
+  font-size: 2rem;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.jianzi-char:hover {
+  color: var(--color-primary);
+  transform: scale(1.05);
+}
+
+.jianzi-char.selected {
+  background-color: var(--color-accent-light);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.jianzi-char.uncertain {
+  position: relative;
+  border-bottom: 2px dashed #e74c3c;
+}
+
+.jianzi-char.uncertain::after {
+  content: '?';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 0.7rem;
+  background: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-warm);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Staff notation lines */
+.staff-line {
+  stroke: #333;
+  stroke-width: 1;
+}
+
+/* Jianpu (numbered notation) */
+.jianpu-note {
+  font-family: var(--font-family-song);
+  font-size: 1.25rem;
+}
+
+.jianpu-dot-above {
+  position: relative;
+}
+
+.jianpu-dot-above::before {
+  content: '·';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.jianpu-dot-below {
+  position: relative;
+}
+
+.jianpu-dot-below::after {
+  content: '·';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Confidence indicator */
+.confidence-bar {
+  height: 3px;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Animation */
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 164, 92, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(200, 164, 92, 0); }
+}
+
+.pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+/* Three-view panel layout */
+.three-view-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  height: 100%;
+}
+
+@media (max-width: 1200px) {
+  .three-view-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Audio waveform */
+.waveform-container {
+  background: linear-gradient(180deg, var(--color-bg-paper) 0%, var(--color-bg-warm) 100%);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Element Plus overrides for warm theme */
+:root {
+  --el-color-primary: #8B4513;
+  --el-color-primary-light-3: #A0522D;
+  --el-color-primary-light-5: #B8784A;
+  --el-color-primary-light-7: #D4A574;
+  --el-color-primary-light-9: #E8C9A0;
+  --el-color-primary-dark-2: #654321;
+  --el-border-radius-base: 8px;
+}
